@@ -13,6 +13,10 @@ npm run dev
 Open http://localhost:3000. The site runs fully without Supabase; the booking
 form logs leads to the server console until the project is configured.
 
+Production project: Supabase `yll-hvac` (ref `rzflhaajwyavuonfgdye`, region
+ca-central-1), created 17 Dec 2026 with the migration in `supabase/migrations`
+already applied. Code: https://github.com/gabrieljosesc/yllhvac
+
 ## Connect Supabase (Phase 1 lead capture)
 
 1. Create a Supabase project (region `ca-central-1` recommended).

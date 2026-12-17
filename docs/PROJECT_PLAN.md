@@ -156,7 +156,7 @@ that the ten local brands can link to immediately.
 3. Any licences / certifications / manufacturer partnerships to display
    (TSSA, HRAI, Carrier, Lennox, etc.).
 4. Preferred domain name and DNS access when ready to launch.
-5. A Supabase project (or approval for us to create one on their behalf).
+5. ~~A Supabase project.~~ Created 17 Dec 2026 (`yll-hvac`, Canada region).
 
 ---
 
