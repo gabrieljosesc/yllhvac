@@ -227,6 +227,13 @@ a:hover .photo img,
 .marquee:hover {
   animation-play-state: paused;
 }
+.marquee-slow {
+  animation-duration: 75s;
+}
 @media (prefers-reduced-motion: reduce) {
   .marquee { animation: none; }
+  .marquee-viewport {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
 }

@@ -25,12 +25,12 @@ export function RecentWork() {
           </Link>
         </div>
       </Container>
-      <div className="mt-12 overflow-x-auto px-5 pb-4 sm:px-8 lg:px-12 [scrollbar-width:thin]">
-        <ul className="flex w-max gap-4">
-          {picks.map((p) => (
-            <li key={p.src} className="w-[68vw] max-w-[22rem] shrink-0 sm:w-[40vw] lg:w-[20rem]">
+      <div className="marquee-viewport mt-12 overflow-hidden pb-4">
+        <ul className="marquee marquee-slow flex w-max">
+          {[...picks, ...picks].map((p, i) => (
+            <li key={`${p.src}-${i}`} aria-hidden={i >= picks.length || undefined} className="w-[68vw] max-w-[22rem] shrink-0 pr-4 sm:w-[40vw] lg:w-[20rem]">
               <figure className="photo aspect-[4/5] rounded-[var(--radius-md)]">
-                <Image src={p.src} alt={`${p.note} in ${p.city}`} width={p.w} height={p.h} sizes="(min-width: 1024px) 320px, 70vw" className="!h-full !w-full object-cover" />
+                <Image src={p.src} alt={i < picks.length ? `${p.note} in ${p.city}` : ""} width={p.w} height={p.h} sizes="(min-width: 1024px) 320px, 70vw" className="!h-full !w-full object-cover" />
               </figure>
               <figcaption className="mt-3 flex items-baseline justify-between text-sm">
                 <span className="font-medium text-ink">{p.note}</span>
