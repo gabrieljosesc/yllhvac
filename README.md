@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YLL Heating & Cooling — main company website
 
-## Getting Started
+Next.js 16 (App Router, TypeScript, Tailwind v4) + Supabase.
+See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) for the phased plan and client brief.
 
-First, run the development server:
+## Run locally
 
-```bash
+```powershell
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The site runs fully without Supabase; the booking
+form logs leads to the server console until the project is configured.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Connect Supabase (Phase 1 lead capture)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a Supabase project (region `ca-central-1` recommended).
+2. Run `supabase/migrations/0001_init.sql` in the SQL editor (creates
+   `locations` and `leads`, RLS policies, and seeds the ten locations).
+3. Copy `.env.example` to `.env.local` and fill in the project URL and
+   publishable key.
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+| Path | What |
+|---|---|
+| `src/app` | Routes: home, services, locations, about, contact, privacy, sitemap, robots |
+| `src/components` | `ui` primitives, `site` chrome, `home` sections, `forms` |
+| `src/data` | `locations.ts` (generated from the Google profiles), `services.ts`, `site.ts` |
+| `src/app/actions/leads.ts` | Server action: validates with zod, inserts into Supabase |
+| `src/lib/jsonld.tsx` | Schema.org `HVACBusiness` structured data |
+| `public/images/locations/<slug>` | 105 job photos from the ten Google Business Profiles |
+| `supabase/migrations` | Database schema and seed |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content that needs client confirmation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Search the code for `TODO(client)`: production domain and founding year.
+The logo lives in `src/lib/logo-mark.ts` (one source for the header, favicon
+and the generated Open Graph image at `src/app/opengraph-image.tsx`).
+Main line 437-320-1704 and info@yllheatingandcooling.ca were confirmed by the
+client on 8 Dec 2026 and live in `src/data/site.ts`. Phone numbers, addresses, ratings and review counts are a
+snapshot of the Google profiles taken 8 Dec 2026.
 
-## Deploy on Vercel
+## Build
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```powershell
+npm run build
+```

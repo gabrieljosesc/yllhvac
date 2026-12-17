@@ -1,26 +1,232 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   YLL Heating & Cooling — design tokens
+   Ink (navy) anchors the brand, soft neutral paper, the client's blue for actions.
+   Gold is reserved for star ratings, red for errors and urgency.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-ink: #0e1a2b;
+  --color-ink-700: #1b2a41;
+  --color-ink-500: #34455c;
+  --color-paper: #f6f6f3;
+  --color-bone: #ebebe6;
+  --color-sand: #dedfd8;
+  --color-line: #d5d6cf;
+  --color-mute: #5e6773;
+  --color-accent: #1b6fe3;
+  --color-accent-600: #1256bd;
+  --color-accent-200: #bfd8fb;
+  --color-ember: #c9382c;
+  --color-star: #d9a43a;
+  --color-frost: #6a94b8;
+  --color-white: #ffffff;
+
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-exo), "Arial Black", Impact, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+
+  --shadow-card: 0 1px 2px rgb(14 26 43 / 0.06), 0 12px 32px -12px rgb(14 26 43 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(14 26 43 / 0.08), 0 24px 48px -16px rgb(14 26 43 / 0.28);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent-200);
+  color: var(--color-ink);
+}
+
+/* Typography ---------------------------------------------------------------- */
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 0;
+}
+
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.75rem, 5.6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.625rem, 2.6vw, 2.375rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 72, "SOFT" 30;
+}
+
+.display-sm {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 48, "SOFT" 30;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-600);
+}
+
+.lede {
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--color-ink-500);
+}
+
+/* Wordmark: chrome steel and blue, as on the client's brand assets ------------ */
+.font-logo {
+  font-family: var(--font-logo);
+  font-weight: 800;
+  font-style: italic;
+}
+.wordmark-steel,
+.wordmark-steel-inverse,
+.wordmark-blue {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wordmark-steel {
+  background-image: linear-gradient(180deg, #5c6878 0%, #2a3442 46%, #7a8696 52%, #1c2531 100%);
+}
+.wordmark-steel-inverse {
+  background-image: linear-gradient(180deg, #ffffff 0%, #d6dce5 46%, #ffffff 52%, #a6b1c0 100%);
+}
+.wordmark-blue {
+  background-image: linear-gradient(180deg, #6cc0ff 0%, #1e82f0 46%, #74c2ff 52%, #0a4fc6 100%);
+}
+
+/* Rules & ornaments --------------------------------------------------------- */
+.rule {
+  height: 1px;
+  background: var(--color-line);
+}
+
+.num {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48;
+  font-feature-settings: "tnum";
+}
+
+/* Photo treatment: a gentle, consistent grade across the client's photos ------ */
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bone);
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92) contrast(1.04);
+  transition: transform 1.2s var(--ease-out-expo);
+}
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(14 26 43 / 0) 60%, rgb(14 26 43 / 0.12) 100%);
+  mix-blend-mode: multiply;
+}
+a:hover .photo img,
+.group:hover .photo img {
+  transform: scale(1.03);
+}
+
+/* Reveal on scroll ------------------------------------------------------------
+   Server HTML is fully visible. After hydration, elements below the fold get
+   .reveal-hidden and lose it as they enter the viewport. */
+.reveal {
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+}
+.reveal.reveal-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.reveal-hidden {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle paper grain on dark panels ---------------------------------------- */
+.panel-ink {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(at 20% 0%, rgb(255 255 255 / 0.06), transparent 50%),
+    radial-gradient(at 100% 100%, rgb(185 130 61 / 0.14), transparent 45%);
+  color: var(--color-paper);
+}
+
+/* Focus --------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Marquee for the trust bar --------------------------------------------------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
 }
