@@ -6,6 +6,7 @@ import { Network } from "@/components/home/Network";
 import { Reviews } from "@/components/home/Reviews";
 import { RecentWork } from "@/components/home/RecentWork";
 import { CTA } from "@/components/site/CTA";
+import { RebateBanner } from "@/components/rebates/RebateBanner";
 import { JsonLd, organizationJsonLd } from "@/lib/jsonld";
 
 export default function HomePage() {
@@ -14,6 +15,7 @@ export default function HomePage() {
       <JsonLd data={organizationJsonLd()} />
       <Hero />
       <TrustBar />
+      <RebateBanner />
       <ServicesList />
       <Process />
       <Network />

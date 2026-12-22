@@ -6,6 +6,7 @@ import { submitLead, type LeadState } from "@/app/actions/leads";
 import { Button } from "@/components/ui/Button";
 import { locations } from "@/data/locations";
 import { services } from "@/data/services";
+import { REBATE_SERVICE } from "@/data/rebates";
 
 const initial: LeadState = { status: "idle" };
 
@@ -47,6 +48,7 @@ export function LeadForm({ defaultLocation = "", defaultService = "" }: { defaul
             {services.map((s) => (
               <option key={s.slug} value={s.slug}>{s.name}</option>
             ))}
+            <option value={REBATE_SERVICE.slug}>{REBATE_SERVICE.name}</option>
           </select>
         </Field>
         <Field id="location" label="Nearest location">

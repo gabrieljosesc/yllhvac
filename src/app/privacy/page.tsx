@@ -23,6 +23,9 @@ export default function PrivacyPage() {
             <Block title="How we use it">
               We use this information to contact you about your request, schedule and perform the work, send warranty and maintenance reminders, and keep records required by law. We do not sell or rent your information to anyone.
             </Block>
+            <Block title="Newsletter">
+              If you subscribe to our newsletter we store your email address, the date and the exact consent wording you agreed to, as required by Canada&rsquo;s anti-spam legislation. We send a few emails a year about seasonal maintenance, rebate programs and offers. Every email includes an unsubscribe link, and you can also unsubscribe at any time by emailing {site.email}.
+            </Block>
             <Block title="Where it is stored">
               Requests are stored in a secured database hosted by Supabase with access restricted to YLL dispatch and administrative staff. Website traffic analytics are collected in aggregate using Google Analytics.
             </Block>

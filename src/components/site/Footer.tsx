@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { locations } from "@/data/locations";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
+import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { cacheLife } from "next/cache";
 
 async function copyrightYear() {
@@ -62,11 +63,22 @@ export async function Footer() {
             <h3 className="eyebrow text-accent-200">Company</h3>
             <ul className="mt-5 space-y-3">
               <li><Link href="/about" className="text-[0.9375rem] text-paper/80 hover:text-paper">About</Link></li>
+              <li><Link href="/rebates" className="text-[0.9375rem] text-paper/80 hover:text-paper">Rebates & grants</Link></li>
               <li><Link href="/contact" className="text-[0.9375rem] text-paper/80 hover:text-paper">Book a service</Link></li>
               <li><Link href="/locations" className="text-[0.9375rem] text-paper/80 hover:text-paper">Find your local team</Link></li>
               <li><Link href="/privacy" className="text-[0.9375rem] text-paper/80 hover:text-paper">Privacy</Link></li>
             </ul>
           </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 border-t border-paper/10 py-12 lg:grid-cols-[1.4fr_2fr] lg:gap-10">
+          <div>
+            <h3 className="eyebrow text-accent-200">Newsletter</h3>
+            <p className="mt-4 max-w-sm text-[0.9375rem] leading-relaxed text-paper/70">
+              Seasonal maintenance reminders, rebate news and the occasional offer. A few emails a year, never more.
+            </p>
+          </div>
+          <NewsletterForm inverse className="lg:max-w-xl" />
         </div>
 
         <div className="flex flex-col gap-3 border-t border-paper/10 py-6 text-xs text-paper/50 sm:flex-row sm:items-center sm:justify-between">

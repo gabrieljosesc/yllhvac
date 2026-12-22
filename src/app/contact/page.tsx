@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { locations } from "@/data/locations";
 import { services } from "@/data/services";
+import { REBATE_SERVICE } from "@/data/rebates";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 async function PrefilledForm({ searchParams }: { searchParams: PageProps<"/contact">["searchParams"] }) {
   const sp = await searchParams;
   const location = typeof sp.location === "string" && locations.some((l) => l.slug === sp.location) ? sp.location : "";
-  const service = typeof sp.service === "string" && services.some((s) => s.slug === sp.service) ? sp.service : "";
+  const service = typeof sp.service === "string" && (services.some((s) => s.slug === sp.service) || sp.service === REBATE_SERVICE.slug) ? sp.service : "";
   return <LeadForm defaultLocation={location} defaultService={service} />;
 }
 

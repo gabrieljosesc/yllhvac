@@ -9,6 +9,7 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/site/PageHero";
 import { CTA } from "@/components/site/CTA";
+import { RebateCallout } from "@/components/rebates/RebateCallout";
 import { services, serviceBySlug } from "@/data/services";
 
 export function generateStaticParams() {
@@ -76,6 +77,7 @@ async function ServicePageContent({ params }: { params: PageProps<"/services/[sl
                   ))}
                 </ul>
               </div>
+              <RebateCallout serviceSlug={s.slug} />
               <figure className="photo mt-6 aspect-[4/5] rounded-[var(--radius-md)]">
                 <Image src={s.secondary.src} alt={s.secondary.alt} width={s.secondary.width} height={s.secondary.height} sizes="(min-width: 1024px) 36vw, 100vw" className="!h-full !w-full object-cover" />
               </figure>

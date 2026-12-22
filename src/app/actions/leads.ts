@@ -5,6 +5,7 @@ import { z } from "zod";
 import { getSupabase } from "@/lib/supabase";
 import { locations } from "@/data/locations";
 import { services } from "@/data/services";
+import { REBATE_SERVICE } from "@/data/rebates";
 
 const LeadSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(120),
@@ -19,7 +20,7 @@ const LeadSchema = z.object({
     .toUpperCase()
     .regex(/^[A-Z]\d[A-Z] ?\d[A-Z]\d$/, "Please enter a valid Ontario postal code.")
     .or(z.literal("")),
-  service: z.enum(["", ...services.map((s) => s.slug)] as [string, ...string[]]),
+  service: z.enum(["", ...services.map((s) => s.slug), REBATE_SERVICE.slug] as [string, ...string[]]),
   location: z.enum(["", ...locations.map((l) => l.slug)] as [string, ...string[]]),
   urgency: z.enum(["routine", "soon", "emergency"]),
   message: z.string().trim().max(2000),
