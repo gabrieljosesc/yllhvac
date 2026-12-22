@@ -10,13 +10,13 @@ import { CTA } from "@/components/site/CTA";
 import { StatusBadge } from "@/components/rebates/StatusBadge";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { JsonLd } from "@/lib/jsonld";
-import { LAST_VERIFIED, REBATE_SERVICE, closedPrograms, rebateFaqs, rebatePrograms } from "@/data/rebates";
+import { LAST_VERIFIED, REBATE_SERVICE, audiences, closedPrograms, rebateFaqs, rebatePrograms } from "@/data/rebates";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Rebates & grants",
   description:
-    "Every heat pump, furnace, water heater and insulation rebate open to GTA homeowners right now, with amounts, eligibility and how YLL helps you claim them.",
+    "Every federal, Ontario and City of Toronto rebate, grant, free-upgrade program and incentive for heat pumps, furnaces, water heaters, insulation and commercial HVAC, including what is coming in 2027.",
 };
 
 const steps = [
@@ -40,7 +40,7 @@ export default function RebatesPage() {
       <PageHero
         eyebrow="Rebates & grants"
         title="Government money for the equipment you were going to buy anyway."
-        lede="Ontario and the federal government are paying homeowners to install efficient heating and cooling. We offer every program there is, and we tell you which ones apply to your house before you spend a dollar."
+        lede="Ottawa, Queen's Park and City Hall all pay people to install efficient heating and cooling. We work with every program there is, including the ones not open yet, and we tell you which apply to your home or building before you spend a dollar."
         image={{ src: "/images/locations/richmond-hill/06.jpg", width: 944, height: 872, alt: "Bosch cold-climate heat pump outdoor unit installed beside a home" }}
       >
         <div className="mt-8 flex flex-wrap gap-3">
@@ -51,6 +51,13 @@ export default function RebatesPage() {
             See the programs
           </ButtonLink>
         </div>
+        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {audiences.map((a) => (
+            <li key={a.key}>
+              <a href={`#${a.key}`} className="text-ink-500 underline decoration-line underline-offset-4 hover:text-ink hover:decoration-accent">{a.eyebrow}</a>
+            </li>
+          ))}
+        </ul>
         <p className="mt-6 text-sm text-mute">
           Amounts checked against the official program pages on {verifiedDate}.
         </p>
@@ -58,57 +65,74 @@ export default function RebatesPage() {
 
       <section id="programs" className="scroll-mt-24 py-16 lg:py-24">
         <Container>
-          <SectionHeading eyebrow="Programs" title="What is on the table right now." lede="Amounts are the maximum the program publishes. Your figure depends on the equipment size and your home. We confirm the exact number before you decide." />
-          <div className="mt-12 space-y-6">
-            {rebatePrograms.map((p, i) => (
-              <Reveal as="article" key={p.slug} delay={i * 60} className="rounded-[var(--radius-lg)] border border-line bg-white shadow-[var(--shadow-card)]">
-                <div className="grid grid-cols-1 gap-8 p-7 sm:p-9 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
-                  <div>
-                    <StatusBadge status={p.status} />
-                    <h3 className="display-md mt-4 text-ink">{p.name}</h3>
-                    <p className="mt-1 text-sm text-mute">{p.operator}</p>
-                    <p className="mt-5 text-[1rem] leading-relaxed text-ink-500">{p.summary}</p>
-                    <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-mute">Who qualifies</p>
-                    <ul className="mt-3 space-y-2.5">
-                      {p.eligibility.map((e) => (
-                        <li key={e} className="flex gap-3 text-[0.9375rem] text-ink">
-                          <Check className="mt-1 h-4 w-4 shrink-0 text-accent-600" />
-                          {e}
-                        </li>
-                      ))}
-                    </ul>
-                    <a href={p.officialUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
-                      Official program page: {p.officialLabel} <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
+          <SectionHeading eyebrow="Programs" title="Everything on the table, from three levels of government." lede="Amounts are the maximum each program publishes. Your figure depends on the equipment, your home and your utility. We confirm the exact number before you decide." />
 
-                  <div>
-                    <div className="rounded-[var(--radius-md)] border border-line bg-paper">
-                      <table className="w-full text-left">
-                        <caption className="sr-only">Rebate amounts under {p.name}</caption>
-                        <tbody className="divide-y divide-line">
-                          {p.measures.map((m) => (
-                            <tr key={m.measure} className="align-top">
-                              <th scope="row" className="px-5 py-4 font-normal">
-                                <span className="block text-[0.9375rem] font-medium text-ink">{m.measure}</span>
-                                {m.note && <span className="mt-1 block text-sm leading-relaxed text-mute">{m.note}</span>}
-                              </th>
-                              <td className="num whitespace-nowrap px-5 py-4 text-right text-[1.0625rem] font-medium text-accent-600">{m.amount}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                    {p.fineprint && <p className="mt-4 text-sm leading-relaxed text-mute">{p.fineprint}</p>}
-                  </div>
+          {audiences.map((a) => {
+            const group = rebatePrograms.filter((p) => p.audience === a.key);
+            if (group.length === 0) return null;
+            return (
+              <div key={a.key} id={a.key} className="mt-16 scroll-mt-24 first:mt-12">
+                <div className="max-w-[42rem] border-t border-line pt-8">
+                  <p className="eyebrow">{a.eyebrow}</p>
+                  <h3 className="display-md mt-3 text-balance text-ink">{a.title}</h3>
+                  <p className="mt-3 text-[1rem] leading-relaxed text-ink-500">{a.lede}</p>
                 </div>
-              </Reveal>
-            ))}
-          </div>
+                <div className="mt-8 space-y-6">
+                  {group.map((p, i) => (
+                    <Reveal as="article" key={p.slug} delay={i * 60} className="rounded-[var(--radius-lg)] border border-line bg-white shadow-[var(--shadow-card)]">
+                      <div className="grid grid-cols-1 gap-8 p-7 sm:p-9 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <StatusBadge status={p.status} />
+                            <span className="rounded-full bg-bone px-2.5 py-1 text-xs font-semibold text-ink-500 ring-1 ring-inset ring-line">{p.level}</span>
+                          </div>
+                          <h4 className="display-md mt-4 text-ink">{p.name}</h4>
+                          <p className="mt-1 text-sm text-mute">{p.operator}</p>
+                          <p className="mt-5 text-[1rem] leading-relaxed text-ink-500">{p.summary}</p>
+                          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-mute">Who qualifies</p>
+                          <ul className="mt-3 space-y-2.5">
+                            {p.eligibility.map((e) => (
+                              <li key={e} className="flex gap-3 text-[0.9375rem] text-ink">
+                                <Check className="mt-1 h-4 w-4 shrink-0 text-accent-600" />
+                                {e}
+                              </li>
+                            ))}
+                          </ul>
+                          <a href={p.officialUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+                            Official program page: {p.officialLabel} <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
 
-          <div className="mt-10 rounded-[var(--radius-md)] border border-line bg-bone/50 p-6 sm:p-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mute">Closed programs</p>
-            <p className="mt-2 text-sm text-mute">Still advertised on some websites. None of these is accepting new applications.</p>
+                        <div>
+                          <div className="rounded-[var(--radius-md)] border border-line bg-paper">
+                            <table className="w-full text-left">
+                              <caption className="sr-only">Amounts under {p.name}</caption>
+                              <tbody className="divide-y divide-line">
+                                {p.measures.map((m) => (
+                                  <tr key={m.measure} className="align-top">
+                                    <th scope="row" className="px-5 py-4 font-normal">
+                                      <span className="block text-[0.9375rem] font-medium text-ink">{m.measure}</span>
+                                      {m.note && <span className="mt-1 block text-sm leading-relaxed text-mute">{m.note}</span>}
+                                    </th>
+                                    <td className="num px-5 py-4 text-right text-[1.0625rem] font-medium text-accent-600 sm:whitespace-nowrap">{m.amount}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                          {p.fineprint && <p className="mt-4 text-sm leading-relaxed text-mute">{p.fineprint}</p>}
+                        </div>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+
+          <div className="mt-16 rounded-[var(--radius-md)] border border-line bg-bone/50 p-6 sm:p-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mute">Closed or not available in Ontario</p>
+            <p className="mt-2 text-sm text-mute">Still advertised on some websites. None of these will pay for a GTA project today.</p>
             <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {closedPrograms.map((c) => (
                 <li key={c.name} className="text-[0.9375rem]">
