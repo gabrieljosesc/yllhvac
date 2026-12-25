@@ -1,12 +1,15 @@
+import nodemailer from "nodemailer";
 import { locationBySlug } from "@/data/locations";
 import { services } from "@/data/services";
 import { REBATE_SERVICE } from "@/data/rebates";
 import { site } from "@/data/site";
 
 /**
- * Emails each new lead to the office via Resend (https://resend.com).
- * Configure RESEND_API_KEY, LEAD_NOTIFY_TO (comma-separated) and
- * LEAD_NOTIFY_FROM (an address on a domain verified in Resend).
+ * Emails each new lead to the office through the company's own mailbox
+ * over SMTP (any cPanel-style mail host works). Configure SMTP_HOST,
+ * SMTP_PORT (465 for SSL, 587 for STARTTLS), SMTP_USER, SMTP_PASS,
+ * LEAD_NOTIFY_TO (comma-separated) and optionally LEAD_NOTIFY_FROM
+ * (defaults to the SMTP user, which most mail hosts require).
  * Never throws: a failed email must not fail the customer's submission.
  */
 
@@ -37,13 +40,14 @@ function serviceName(slug: string | null) {
 }
 
 export async function notifyLead(lead: LeadRecord): Promise<void> {
-  const key = process.env.RESEND_API_KEY;
-  const to = (process.env.LEAD_NOTIFY_TO ?? site.email).split(",").map((s) => s.trim()).filter(Boolean);
-  const from = process.env.LEAD_NOTIFY_FROM ?? `YLL Website <leads@${new URL(site.url).hostname.replace(/^www\./, "")}>`;
-  if (!key) {
-    console.info("[lead] RESEND_API_KEY not set; notification skipped for", lead.name);
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+    console.info("[lead] SMTP not configured; notification skipped for", lead.name);
     return;
   }
+  const to = (process.env.LEAD_NOTIFY_TO ?? site.email).split(",").map((s) => s.trim()).filter(Boolean);
+  const from = process.env.LEAD_NOTIFY_FROM ?? `YLL Website <${SMTP_USER}>`;
+  const port = Number(SMTP_PORT ?? 465);
 
   const loc = lead.location_slug ? locationBySlug(lead.location_slug) : undefined;
   const rows: [string, string][] = [
@@ -74,12 +78,16 @@ ${rows
 </body></html>`;
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to, subject, html, text, ...(lead.email ? { reply_to: lead.email } : {}) }),
+    const transport = nodemailer.createTransport({
+      host: SMTP_HOST,
+      port,
+      secure: port === 465,
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
     });
-    if (!res.ok) console.error("[lead] email failed", res.status, await res.text());
+    await transport.sendMail({ from, to, subject, html, text, ...(lead.email ? { replyTo: lead.email } : {}) });
   } catch (err) {
     console.error("[lead] email failed", err);
   }

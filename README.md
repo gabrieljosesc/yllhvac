@@ -41,10 +41,11 @@ already applied. Code: https://github.com/gabrieljosesc/yllhvac
   straight there. Until a Place ID is pinned the link opens the Maps listing
   instead, where "Write a review" is one tap away. Each location page also
   carries a "Leave a review" link.
-- **Lead emails.** `src/lib/notify.ts` emails every lead through
-  [Resend](https://resend.com). Set `RESEND_API_KEY`, `LEAD_NOTIFY_TO`
-  (comma-separated) and `LEAD_NOTIFY_FROM` (an address on a domain verified
-  in Resend). A failed email is logged and never blocks the customer's
+- **Lead emails.** `src/lib/notify.ts` emails every lead from the company's
+  own mailbox over SMTP (nodemailer). Set `SMTP_HOST`, `SMTP_PORT` (465 SSL
+  or 587 STARTTLS), `SMTP_USER`, `SMTP_PASS` and `LEAD_NOTIFY_TO`
+  (comma-separated); the mail host's "mail client settings" page lists the
+  first four. A failed email is logged and never blocks the customer's
   submission; the lead is always in Supabase.
 
 ## Structure
@@ -56,7 +57,7 @@ already applied. Code: https://github.com/gabrieljosesc/yllhvac
 | `src/data` | `locations.ts` (generated from the Google profiles), `services.ts`, `rebates.ts` (programs, amounts, `LAST_VERIFIED`), `site.ts` |
 | `src/app/actions/leads.ts` | Server action: validates with zod, inserts into Supabase, emails the office |
 | `src/lib/ratings.ts` | Live Google ratings (daily cache), network totals, review links |
-| `src/lib/notify.ts` | Lead email via Resend |
+| `src/lib/notify.ts` | Lead email over SMTP from the company mailbox |
 | `scripts/resolve-place-ids.mjs` | One-off Place ID lookup for `locations.ts` |
 | `src/app/actions/newsletter.ts` | Newsletter signup: express consent (CASL) stored with each row in `subscribers` |
 | `src/lib/jsonld.tsx` | Schema.org `HVACBusiness` structured data |
