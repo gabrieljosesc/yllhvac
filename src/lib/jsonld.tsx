@@ -1,4 +1,4 @@
-import { locations, type Location } from "@/data/locations";
+import { type Location } from "@/data/locations";
 import { site } from "@/data/site";
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -11,7 +11,7 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   );
 }
 
-export function organizationJsonLd() {
+export function organizationJsonLd(locations: Location[]) {
   return {
     "@context": "https://schema.org",
     "@type": "HVACBusiness",

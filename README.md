@@ -26,14 +26,38 @@ already applied. Code: https://github.com/gabrieljosesc/yllhvac
 3. Copy `.env.example` to `.env.local` and fill in the project URL and
    publishable key.
 
+## Live Google ratings, review links and lead emails
+
+- **Ratings.** `src/lib/ratings.ts` pulls each listing's rating and review
+  count from the Places API (New) and caches the result for a day, so every
+  page that shows a number re-renders daily. Set `GOOGLE_MAPS_API_KEY` (a key
+  with "Places API (New)" enabled) in Vercel and locally. Without it, or when
+  Google fails, the snapshot in `src/data/locations.ts` is shown and the
+  fetch is retried within 15 minutes. Listings are matched by name and
+  address until a Place ID is pinned: run `npm run resolve-places` once the
+  key exists and paste the printed `placeId` lines into `locations.ts`.
+- **Review links.** `/review` lets a customer pick their location and opens
+  Google's review box; `/review/<slug>` (for example `/review/vaughan`) goes
+  straight there. Until a Place ID is pinned the link opens the Maps listing
+  instead, where "Write a review" is one tap away. Each location page also
+  carries a "Leave a review" link.
+- **Lead emails.** `src/lib/notify.ts` emails every lead through
+  [Resend](https://resend.com). Set `RESEND_API_KEY`, `LEAD_NOTIFY_TO`
+  (comma-separated) and `LEAD_NOTIFY_FROM` (an address on a domain verified
+  in Resend). A failed email is logged and never blocks the customer's
+  submission; the lead is always in Supabase.
+
 ## Structure
 
 | Path | What |
 |---|---|
-| `src/app` | Routes: home, services, rebates, locations, about, contact, privacy, sitemap, robots |
+| `src/app` | Routes: home, services, rebates, locations, review, about, contact, privacy, sitemap, robots |
 | `src/components` | `ui` primitives, `site` chrome, `home` sections, `forms` |
 | `src/data` | `locations.ts` (generated from the Google profiles), `services.ts`, `rebates.ts` (programs, amounts, `LAST_VERIFIED`), `site.ts` |
-| `src/app/actions/leads.ts` | Server action: validates with zod, inserts into Supabase |
+| `src/app/actions/leads.ts` | Server action: validates with zod, inserts into Supabase, emails the office |
+| `src/lib/ratings.ts` | Live Google ratings (daily cache), network totals, review links |
+| `src/lib/notify.ts` | Lead email via Resend |
+| `scripts/resolve-place-ids.mjs` | One-off Place ID lookup for `locations.ts` |
 | `src/app/actions/newsletter.ts` | Newsletter signup: express consent (CASL) stored with each row in `subscribers` |
 | `src/lib/jsonld.tsx` | Schema.org `HVACBusiness` structured data |
 | `public/images/locations/<slug>` | 105 job photos from the ten Google Business Profiles |
@@ -47,8 +71,9 @@ rebate amounts in `src/data/rebates.ts` (checked against the official pages on
 The logo lives in `src/lib/logo-mark.ts` (one source for the header, favicon
 and the generated Open Graph image at `src/app/opengraph-image.tsx`).
 Main line 437-320-1704 and info@yllheatingandcooling.ca were confirmed by the
-client on 8 Dec 2026 and live in `src/data/site.ts`. Phone numbers, addresses, ratings and review counts are a
-snapshot of the Google profiles taken 8 Dec 2026.
+client on 8 Dec 2026 and live in `src/data/site.ts`. Phone numbers and addresses are a snapshot of the Google profiles
+taken 8 Dec 2026; ratings and review counts are live once
+`GOOGLE_MAPS_API_KEY` is set (see above).
 
 ## Build
 

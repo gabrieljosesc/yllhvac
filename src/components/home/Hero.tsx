@@ -2,9 +2,10 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
-import { networkStats } from "@/data/locations";
+import { getNetworkStats } from "@/lib/ratings";
 
-export function Hero() {
+export async function Hero() {
+  const networkStats = await getNetworkStats();
   return (
     <section className="relative overflow-hidden">
       <Container wide>

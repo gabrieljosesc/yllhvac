@@ -8,11 +8,13 @@ import { RecentWork } from "@/components/home/RecentWork";
 import { CTA } from "@/components/site/CTA";
 import { RebateBanner } from "@/components/rebates/RebateBanner";
 import { JsonLd, organizationJsonLd } from "@/lib/jsonld";
+import { getRatedLocations } from "@/lib/ratings";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const locations = await getRatedLocations();
   return (
     <>
-      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={organizationJsonLd(locations)} />
       <Hero />
       <TrustBar />
       <RebateBanner />

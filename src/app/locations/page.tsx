@@ -8,16 +8,20 @@ import { Stars } from "@/components/ui/Stars";
 import { PageHero } from "@/components/site/PageHero";
 import { CTA } from "@/components/site/CTA";
 import { NetworkMap } from "@/components/home/NetworkMap";
-import { locations, networkStats } from "@/data/locations";
+import { getNetworkStats, getRatedLocations } from "@/lib/ratings";
 
-export const metadata: Metadata = {
-  title: "Locations",
-  description: `Ten YLL Heating & Cooling teams across the GTA: Toronto, East York, North York, Etobicoke, Vaughan, Richmond Hill, Newmarket, Pickering and Oshawa. ${networkStats.reviews} Google reviews.`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const networkStats = await getNetworkStats();
+  return {
+    title: "Locations",
+    description: `Ten YLL Heating & Cooling teams across the GTA: Toronto, East York, North York, Etobicoke, Vaughan, Richmond Hill, Newmarket, Pickering and Oshawa. ${networkStats.reviews} Google reviews.`,
+  };
+}
 
 const groups = ["Downtown Core", "Downtown & East End", "East Toronto", "North Toronto", "West Toronto", "York Region", "Durham Region"];
 
-export default function LocationsPage() {
+export default async function LocationsPage() {
+  const locations = await getRatedLocations();
   return (
     <>
       <PageHero

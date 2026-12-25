@@ -3,14 +3,14 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Stars } from "@/components/ui/Stars";
 import { Reveal } from "@/components/ui/Reveal";
-import { locations, networkStats } from "@/data/locations";
+import { asOfLabel, getNetworkStats, getRatedLocations } from "@/lib/ratings";
 
 /**
- * Review figures are live snapshots from each location's Google profile.
- * We deliberately show numbers and link out rather than reproduce quotes,
- * so nothing here can go stale or be questioned.
+ * Review figures come from each location's Google profile via src/lib/ratings.ts
+ * (refreshed daily). We show numbers and link out rather than reproduce quotes.
  */
-export function Reviews() {
+export async function Reviews() {
+  const [locations, networkStats] = await Promise.all([getRatedLocations(), getNetworkStats()]);
   const top = [...locations].sort((a, b) => b.reviews - a.reviews).slice(0, 6);
   return (
     <section className="py-20 lg:py-28">
@@ -29,7 +29,9 @@ export function Reviews() {
             />
             <div className="mt-8 flex items-center gap-3 text-accent-600">
               <Stars rating={networkStats.averageRating} className="[&_svg]:h-5 [&_svg]:w-5" />
-              <span className="text-sm text-mute">Google ratings, December 2026</span>
+              <span className="text-sm text-mute">
+                {networkStats.live ? "Google ratings, updated daily" : `Google ratings, ${asOfLabel(networkStats.asOf)}`}
+              </span>
             </div>
           </div>
 

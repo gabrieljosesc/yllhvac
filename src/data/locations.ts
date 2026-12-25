@@ -1,5 +1,8 @@
 // Generated from the ten Google Business Profiles on 8 Dec 2026.
-// Ratings and review counts are a snapshot; Phase 2 syncs them live.
+// `rating` and `reviews` are the fallback snapshot; src/lib/ratings.ts replaces
+// them with live Google figures (refreshed daily) when GOOGLE_MAPS_API_KEY is set.
+// `cid` is the Google Maps listing id (from the share link). `placeId` is the
+// Places API id; run `npm run resolve-places` to fill it once the key exists.
 
 export type LocationImage = { src: string; width: number; height: number; alt: string };
 
@@ -17,6 +20,10 @@ export type Location = {
   lat: number;
   lng: number;
   mapsUrl: string;
+  /** Google Maps listing id (the `cid=` query value). */
+  cid: string;
+  /** Places API id (ChIJ…). Optional until resolved; see scripts/resolve-place-ids.mjs. */
+  placeId?: string;
   blurb: string;
   hero: LocationImage;
   gallery: LocationImage[];
@@ -37,6 +44,7 @@ export const locations: Location[] = [
     lat: 43.9006395,
     lng: -78.8645051,
     mapsUrl: "https://maps.app.goo.gl/PQNaPFG9LcYPQetNA",
+    cid: "10054820202958252388",
     blurb: "Serving Oshawa, Whitby, Courtice and Bowmanville with rooftop and residential heating and cooling.",
     hero: {"src":"/images/locations/oshawa/09.jpg","width":1162,"height":1148,"alt":"Oshawa HVAC installation photo"},
     gallery: [
@@ -67,6 +75,7 @@ export const locations: Location[] = [
     lat: 43.8284911,
     lng: -79.0684332,
     mapsUrl: "https://maps.app.goo.gl/KB9uD55FLNgmsyT56",
+    cid: "14646182590349183914",
     blurb: "Pickering and Ajax homes and commercial buildings, from heat pump retrofits to crane-lifted rooftop units.",
     hero: {"src":"/images/locations/pickering/04.jpg","width":1290,"height":885,"alt":"Pickering HVAC installation photo"},
     gallery: [
@@ -97,6 +106,7 @@ export const locations: Location[] = [
     lat: 43.6633066,
     lng: -79.3412521,
     mapsUrl: "https://maps.app.goo.gl/EinsZD3Fwjfs8KQCA",
+    cid: "15560135453515684360",
     blurb: "Leslieville, Riverdale and the east end. Our highest-reviewed team, specialising in tight-space furnace replacements.",
     hero: {"src":"/images/locations/downtown-toronto/04.jpg","width":1290,"height":1441,"alt":"Downtown Toronto HVAC installation photo"},
     gallery: [
@@ -127,6 +137,7 @@ export const locations: Location[] = [
     lat: 43.6490871,
     lng: -79.3870403,
     mapsUrl: "https://maps.app.goo.gl/HDv1XnLMFt62A67a9",
+    cid: "1226231215381910468",
     blurb: "The downtown core and midtown condos, lofts and heritage homes, where every installation has to fit.",
     hero: {"src":"/images/locations/toronto/05.jpg","width":828,"height":820,"alt":"Toronto Heating & Cooling installation photo"},
     gallery: [
@@ -157,6 +168,7 @@ export const locations: Location[] = [
     lat: 43.6021805,
     lng: -79.5069046,
     mapsUrl: "https://maps.app.goo.gl/dnzVJ4o8mS4Cp3h59",
+    cid: "1563046086618964860",
     blurb: "Etobicoke, Mimico and the Lakeshore. Furnaces, air conditioners and water heaters for post-war homes.",
     hero: {"src":"/images/locations/etobicoke/01.jpg","width":1290,"height":1183,"alt":"Etobicoke HVAC installation photo"},
     gallery: [
@@ -187,6 +199,7 @@ export const locations: Location[] = [
     lat: 43.7019767,
     lng: -79.3451913,
     mapsUrl: "https://maps.app.goo.gl/BjVsiuseiUqohBTM9",
+    cid: "13093757699619139792",
     blurb: "East York, Thorncliffe and Leaside. Trusted by families for reliable multi-unit condenser installs.",
     hero: {"src":"/images/locations/east-york/01.jpg","width":1244,"height":1065,"alt":"East York HVAC installation photo"},
     gallery: [
@@ -215,6 +228,7 @@ export const locations: Location[] = [
     lat: 43.7338148,
     lng: -79.446122,
     mapsUrl: "https://maps.app.goo.gl/ZQMZWBrGroM7Ei3e9",
+    cid: "1702266150563787787",
     blurb: "North York, Downsview and Bathurst Manor. Attic air handlers, rooftop units and full duct runs.",
     hero: {"src":"/images/locations/north-york/01.jpg","width":1448,"height":1086,"alt":"North York Heating & Cooling installation photo"},
     gallery: [
@@ -245,6 +259,7 @@ export const locations: Location[] = [
     lat: 43.8185577,
     lng: -79.5540632,
     mapsUrl: "https://maps.app.goo.gl/3UhVUFuFW26ppkW38",
+    cid: "15999161301462140916",
     blurb: "Vaughan, Woodbridge and Maple. Year-round service, including winter rooftop unit repairs.",
     hero: {"src":"/images/locations/vaughan/02.jpg","width":1290,"height":853,"alt":"Vaughan HVAC installation photo"},
     gallery: [
@@ -274,6 +289,7 @@ export const locations: Location[] = [
     lat: 43.8778181,
     lng: -79.4382675,
     mapsUrl: "https://maps.app.goo.gl/E67mFTEbexUrgvXDA",
+    cid: "10600101431703084351",
     blurb: "Richmond Hill and Oak Ridges. Cold-climate heat pump specialists for new builds and retrofits.",
     hero: {"src":"/images/locations/richmond-hill/01.jpg","width":1290,"height":1323,"alt":"Richmond Hill HVAC installation photo"},
     gallery: [
@@ -303,6 +319,7 @@ export const locations: Location[] = [
     lat: 44.0420239,
     lng: -79.4665408,
     mapsUrl: "https://maps.app.goo.gl/Q1A2ekpqrzoHsUhr8",
+    cid: "17960629199487740046",
     blurb: "Newmarket, Aurora and East Gwillimbury. Ductless and central heat pumps, furnaces and tank replacements.",
     hero: {"src":"/images/locations/newmarket/05.jpg","width":1290,"height":1388,"alt":"HVAC Newmarket installation photo"},
     gallery: [
@@ -322,9 +339,4 @@ export const locations: Location[] = [
 
 export const locationBySlug = (slug: string) => locations.find((l) => l.slug === slug);
 
-export const networkStats = {
-  locations: locations.length,
-  reviews: locations.reduce((a, l) => a + l.reviews, 0),
-  averageRating: Number((locations.reduce((a, l) => a + l.rating * l.reviews, 0) / locations.reduce((a, l) => a + l.reviews, 0)).toFixed(2)),
-  photos: locations.reduce((a, l) => a + l.gallery.length, 0),
-};
+// Network totals live in src/lib/ratings.ts (getNetworkStats) so they follow the live figures.

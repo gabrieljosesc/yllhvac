@@ -4,10 +4,11 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Stars } from "@/components/ui/Stars";
 import { ButtonLink } from "@/components/ui/Button";
-import { locations } from "@/data/locations";
+import { getRatedLocations } from "@/lib/ratings";
 import { NetworkMap } from "./NetworkMap";
 
-export function Network() {
+export async function Network() {
+  const locations = await getRatedLocations();
   const sorted = [...locations].sort((a, b) => b.reviews - a.reviews);
   return (
     <section className="panel-ink py-20 lg:py-28">

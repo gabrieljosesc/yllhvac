@@ -4,14 +4,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/site/PageSkeleton";
-import { ArrowRight, Clock, ExternalLink, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Clock, ExternalLink, MapPin, PenLine, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Stars } from "@/components/ui/Stars";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/site/PageHero";
 import { CTA } from "@/components/site/CTA";
-import { locations, locationBySlug } from "@/data/locations";
+import { locations } from "@/data/locations";
+import { getRatedLocation, reviewUrl } from "@/lib/ratings";
 import { services } from "@/data/services";
 import { JsonLd, localBusinessJsonLd } from "@/lib/jsonld";
 
@@ -21,7 +22,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/locations/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const l = locationBySlug(slug);
+  const l = await getRatedLocation(slug);
   if (!l) return {};
   return {
     title: `${l.name} · ${l.city}`,
@@ -40,7 +41,7 @@ export default function LocationPage({ params }: PageProps<"/locations/[slug]">)
 
 async function LocationPageContent({ params }: { params: PageProps<"/locations/[slug]">["params"] }) {
   const { slug } = await params;
-  const l = locationBySlug(slug);
+  const l = await getRatedLocation(slug);
   if (!l) notFound();
 
   const idx = locations.findIndex((x) => x.slug === l.slug);
@@ -77,6 +78,14 @@ async function LocationPageContent({ params }: { params: PageProps<"/locations/[
                 <Stars rating={l.rating} className="text-star" />
                 <span className="num">{l.rating.toFixed(1)}</span>
                 <span className="num text-mute">({l.reviews} reviews)</span>
+              </a>
+              <a
+                href={reviewUrl(l)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1.5 text-sm text-accent-600 hover:underline"
+              >
+                <PenLine className="h-3.5 w-3.5" /> Leave a review
               </a>
             </Fact>
           </dl>

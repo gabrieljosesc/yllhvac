@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/site/PageHero";
 import { CTA } from "@/components/site/CTA";
-import { networkStats } from "@/data/locations";
+import { getNetworkStats } from "@/lib/ratings";
 
 export const metadata: Metadata = {
   title: "About",
@@ -20,7 +20,8 @@ const values = [
   { title: "Always reachable", body: "Ten lines, all open 24 hours, answered by dispatchers who can see every technician's day. No voicemail at 2 a.m." },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const networkStats = await getNetworkStats();
   return (
     <>
       <PageHero

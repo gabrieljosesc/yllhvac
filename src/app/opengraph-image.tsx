@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { logoMarkSvg } from "@/lib/logo-mark";
-import { networkStats } from "@/data/locations";
+import { getNetworkStats } from "@/lib/ratings";
 import { site } from "@/data/site";
 
 export const alt = `${site.name}: HVAC across the Greater Toronto Area`;
@@ -20,6 +20,7 @@ const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
 const markSrc = `data:image/svg+xml;utf8,${encodeURIComponent(logoMarkSvg('width="128" height="100"'))}`;
 
 export default async function Image() {
+  const networkStats = await getNetworkStats();
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#0e1a2b", fontFamily: "Fraunces" }}>

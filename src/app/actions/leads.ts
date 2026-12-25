@@ -6,6 +6,7 @@ import { getSupabase } from "@/lib/supabase";
 import { locations } from "@/data/locations";
 import { services } from "@/data/services";
 import { REBATE_SERVICE } from "@/data/rebates";
+import { notifyLead } from "@/lib/notify";
 
 const LeadSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(120),
@@ -67,6 +68,7 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
   if (!supabase) {
     // Supabase not configured yet (local review). Log and succeed so the UX can be tested.
     console.info("[lead] Supabase not configured; lead not persisted:", { ...record, user_agent: undefined });
+    await notifyLead(record);
     return {
       status: "success",
       message: "Thanks, your request has been received. A dispatcher will call you shortly.",
@@ -81,6 +83,9 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
       message: "Something went wrong sending your request. Please call your local team instead.",
     };
   }
+
+  // Email the office. Failures are logged inside and never block the customer.
+  await notifyLead(record);
 
   return {
     status: "success",
